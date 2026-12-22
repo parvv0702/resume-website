@@ -1,13 +1,14 @@
 /* Parv Jain - resume styles (HTML and CSS only, no JavaScript)
 
-   Idea: the granite wall in my photo. Content is cut into rocks that slide
-   together as you scroll, with sand mortar between them. Things you use
-   (menu, buttons, form) are panes of glass.
+   Idea: the granite wall behind me in my photo. Every stone and joint picture
+   is made from that photo. Content sits on stones that slide into the wall as
+   you scroll, and gold mortar fills the joints. Things you use (menu,
+   buttons, form) are panes of glass.
    granite #1e2327 | stone #2b3136 | sand #d9b083 | pale sand #ecd0ae
    text #ffffff    | soft text #c3c9ce
 
    Parts marked (extra) go beyond the course notes (from MDN):
-   clip-path, backdrop-filter, @keyframes, animation-timeline, mask-image, object-fit. */
+   backdrop-filter, @keyframes, animation-timeline, mask-image, object-fit. */
 
 /* ---------- 1. Element selectors: base styles, inherited by children ---------- */
 html {
@@ -155,7 +156,7 @@ nav li:last-of-type a {
   align-items: center;
   min-height: 100vh;
   overflow: hidden;
-  background: linear-gradient(rgba(30, 35, 39, 0.72), rgba(30, 35, 39, 0.72)), url("images/wall.webp") left center / cover;
+  background: linear-gradient(rgba(30, 35, 39, 0.72), rgba(30, 35, 39, 0.72)), url("images/wall-full.webp") left center / cover;
 }
 
 /* the mask fades the photo's left edge into the wall behind it */
@@ -276,54 +277,67 @@ p.lead {
   line-height: 1.45;
 }
 
-/* ---------- 7. Rocks: one recipe for every stone on the page (extra) ---------- */
-/* The rock itself is only a bright-to-dark edge, like light on a chipped rim.
-   Its face is the ::before layer, 2px smaller, with granite from my photo. */
+/* ---------- 7. Stones: real granite behind the text ---------- */
+/* The stone is a picture on the ::before layer, so its rough edge can stick
+   out past straight CSS boxes while the text stays in a normal box. */
 .stone, .job, #leadership li, #education .content, #skills .content {
   position: relative;
   z-index: 0;
-  background-image: linear-gradient(150deg, #cfd3d6, #6d747a 35%, #14181b);
 }
 
 .stone::before, .job::before, #leadership li::before, #education .content::before, #skills .content::before {
   content: "";
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  right: 2px;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: -1;
-  background:
-    linear-gradient(150deg, rgba(58, 65, 71, 0.72), rgba(24, 28, 32, 0.86)),
-    url("images/granite.webp") 0 0 / 300px;
-  clip-path: inherit;
 }
 
-/* Slabs: the bottom edge of one has the same zigzag as the top edge of the
-   next, so they fit together at any height. Odd and even slabs swap zigzags. */
+/* Slabs of any size: one sheet of granite with a chipped edge cut by clip-path
+   (extra). Along each side the distance from the edge is in px, so the chips
+   stay small however tall the slab is. */
+.stone::before, .job::before, #leadership li::before, #education .content::before, #skills .content::before {
+  background: url("images/granite.webp") 0 0 / 600px;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.75);
+  clip-path: polygon(
+    3.5% 6px, 5.6% 7px, 9.2% 6px, 11.2% 6px, 15.9% 7px, 18.9% 9px, 20.4% 7px, 25.1% 5px, 26.6% 5px,
+    29.9% 6px, 33.5% 10px, 37.2% 3px, 40.0% 10px, 41.5% 10px, 45.5% 11px, 48.6% 8px, 51.5% 13px,
+    55.0% 12px, 57.0% 10px, 61.1% 11px, 62.8% 10px, 66.0% 11px, 69.0% 11px, 72.4% 12px, 76.1% 11px,
+    78.7% 9px, 82.4% 10px, 84.5% 9px, 88.3% 8px, 91.3% 5px, 93.6% 8px, 96.7% 4px, calc(100% - 11px) 5.0%,
+    calc(100% - 10px) 8.4%, calc(100% - 10px) 14.5%, calc(100% - 8px) 19.7%, calc(100% - 8px) 24.9%,
+    calc(100% - 7px) 29.1%, calc(100% - 9px) 32.4%, calc(100% - 11px) 37.5%, calc(100% - 16px) 42.7%,
+    calc(100% - 16px) 47.9%, calc(100% - 11px) 51.4%, calc(100% - 14px) 56.9%, calc(100% - 8px) 61.5%,
+    calc(100% - 8px) 67.8%, calc(100% - 10px) 72.6%, calc(100% - 9px) 76.8%, calc(100% - 7px) 81.0%,
+    calc(100% - 6px) 84.9%, calc(100% - 7px) 91.6%, calc(100% - 3px) 96.3%, 96.7% calc(100% - 11px),
+    93.6% calc(100% - 9px), 91.3% calc(100% - 9px), 88.3% calc(100% - 8px), 84.5% calc(100% - 7px),
+    82.4% calc(100% - 9px), 78.7% calc(100% - 11px), 76.1% calc(100% - 10px), 72.4% calc(100% - 8px),
+    69.0% calc(100% - 11px), 66.0% calc(100% - 8px), 62.8% calc(100% - 10px), 61.1% calc(100% - 11px),
+    57.0% calc(100% - 9px), 55.0% calc(100% - 9px), 51.5% calc(100% - 11px), 48.6% calc(100% - 10px),
+    45.5% calc(100% - 8px), 41.5% calc(100% - 7px), 40.0% calc(100% - 5px), 37.2% calc(100% - 5px),
+    33.5% calc(100% - 10px), 29.9% calc(100% - 5px), 26.6% calc(100% - 7px), 25.1% calc(100% - 3px),
+    20.4% calc(100% - 8px), 18.9% calc(100% - 9px), 15.9% calc(100% - 10px), 11.2% calc(100% - 11px),
+    9.2% calc(100% - 11px), 5.6% calc(100% - 14px), 3.5% calc(100% - 10px), 8px 96.3%, 6px 91.6%,
+    4px 84.9%, 6px 81.0%, 8px 76.8%, 8px 72.6%, 9px 67.8%, 9px 61.5%, 10px 56.9%, 9px 51.4%, 7px 47.9%,
+    9px 42.7%, 6px 37.5%, 6px 32.4%, 3px 29.1%, 7px 24.9%, 4px 19.7%, 6px 14.5%, 10px 8.4%, 13px 5.0%);
+}
+
+/* every second slab is turned round, so neighbours do not look the same */
+.stone:nth-of-type(even)::before, .job:nth-of-type(even)::before, #leadership li:nth-of-type(even)::before, #skills .content::before {
+  transform: rotate(180deg);
+}
+
 .job, #leadership li, #education .content, #skills .content {
-  padding: 3rem 2.4rem;
-  clip-path: polygon(
-    0 18px, 30% 4px, 58% 22px, 80% 6px, calc(100% - 6px) 16px,
-    100% 55%, calc(100% - 8px) calc(100% - 14px),
-    71% calc(100% - 2px), 47% calc(100% - 20px), 22% calc(100% - 4px), 8px calc(100% - 16px),
-    3px 60%);
+  padding: 2.8rem 2.6rem;
 }
 
-.job:nth-of-type(even), #leadership li:nth-of-type(even) {
-  clip-path: polygon(
-    8px 8px, 22% 20px, 47% 4px, 71% 22px, calc(100% - 8px) 10px,
-    calc(100% - 2px) 40%, calc(100% - 6px) calc(100% - 8px),
-    80% calc(100% - 18px), 58% calc(100% - 2px), 30% calc(100% - 20px), 0 calc(100% - 6px),
-    5px 50%);
-}
-
-/* 24px of zigzag overlaps, leaving a 10px gap for the mortar */
+/* pulls the slabs together, leaving a joint for the gold */
 .job + .job, #leadership li + li {
-  margin-top: -14px;
+  margin-top: -5px;
 }
 
-/* mortar behind the slabs, seen only through the gaps */
+/* gold mortar behind the slabs, seen only through the joints */
 #experience .content, #leadership ul {
   position: relative;
 }
@@ -331,11 +345,11 @@ p.lead {
 #experience .content::before, #leadership ul::before {
   content: "";
   position: absolute;
-  top: 30px;
-  bottom: 30px;
-  left: 8px;
-  right: 8px;
-  background: linear-gradient(rgba(30, 23, 18, 0.34), rgba(30, 23, 18, 0.34)), url("images/mortar.webp") 0 0 / 160px;
+  top: 40px;
+  bottom: 40px;
+  left: 24px;
+  right: 24px;
+  background: url("images/gold.webp") 0 0 / 600px;
 }
 
 .meta {
@@ -359,7 +373,7 @@ p.lead {
   margin-bottom: 0.45rem;
 }
 
-/* ---------- 8. Projects: glass panes in front of the wall ---------- */
+/* ---------- 8. Projects: stones that complete the wall ---------- */
 #projects, #contact {
   position: relative;
   overflow: clip;
@@ -367,8 +381,7 @@ p.lead {
   padding-bottom: 7rem;
 }
 
-/* the wall behind the form (and behind the projects on phones): one
-   picture whose edges match, so it can repeat in every direction */
+/* the finished wall behind the form, and behind the projects on phones */
 #projects::before, #contact::before {
   content: "";
   position: absolute;
@@ -377,7 +390,7 @@ p.lead {
   left: 0;
   right: 0;
   z-index: -3;
-  background: url("images/wall-tile.svg") top center / 1400px 1000px;
+  background: url("images/wall-full.webp") left center / cover;
 }
 
 /* z-index: 0 keeps the wall above the page colour but behind the panes */
@@ -410,8 +423,9 @@ p.lead {
   position: relative;
 }
 
-/* the hollow in the wall that the rocks slide into */
-.wall::before {
+/* ::before is the wall with dry, empty joints and ::after is only the gold
+   mortar, so the gold can be poured in while you scroll */
+.wall::before, .wall::after {
   content: "";
   position: absolute;
   z-index: -2;
@@ -442,8 +456,8 @@ p.lead {
   line-height: 1.15;
 }
 
-/* Screens wider than a phone: I drew the wall on a 1120 x 820 sheet and
-   turned each rock's corners into percentages, so neighbours share an edge */
+/* Screens wider than a phone: each project is one stone of the wall. The
+   percentages are where that stone sits in the wall picture. */
 @media (min-width: 751px) {
   .wall {
     height: 860px;
@@ -454,47 +468,55 @@ p.lead {
     box-sizing: border-box;
   }
 
+  /* these four have their own cut-out pictures, already chipped */
+  .stone:nth-of-type(n)::before {
+    box-shadow: none;
+    clip-path: none;
+    transform: none;
+  }
+
   #store {
-    top: 1.0%;
-    left: 0.8%;
-    width: 62.2%;
-    height: 53.8%;
-    clip-path: polygon(
-      4.6% 6.9%, 2.9% 9.6%, 0.0% 76.1%, 0.5% 78.4%, 12.4% 97.2%, 13.7% 98.0%, 60.2% 100.0%,
-      60.6% 99.9%, 93.8% 88.2%, 95.2% 85.8%, 100.0% 42.0%, 100.0% 40.7%, 93.9% 6.5%,
-      92.2% 4.3%, 46.3% 0.0%, 46.0% 0.0%);
+    top: -0.81%;
+    left: 0.62%;
+    width: 62.50%;
+    height: 56.63%;
+  }
+
+  #store::before {
+    background: url("images/rock-store.webp") center / 100% 100%;
   }
 
   #council {
-    top: 1.0%;
-    left: 60.4%;
-    width: 38.8%;
-    height: 48.0%;
-    clip-path: polygon(
-      2.6% 4.5%, 0.0% 8.7%, 9.5% 46.1%, 2.0% 94.4%, 4.8% 98.2%, 41.7% 100.0%, 42.4% 100.0%,
-      85.8% 92.1%, 88.2% 90.0%, 99.9% 53.1%, 100.0% 51.6%, 94.6% 11.2%, 92.2% 8.4%,
-      51.7% 0.0%, 50.9% 0.0%);
+    top: 0.70%;
+    left: 60.62%;
+    width: 39.02%;
+    height: 48.60%;
+  }
+
+  #council::before {
+    background: url("images/rock-council.webp") center / 100% 100%;
   }
 
   #encrypta {
-    top: 46.8%;
-    left: 61.0%;
-    width: 38.2%;
-    height: 50.0%;
-    clip-path: polygon(
-      3.2% 5.7%, 0.0% 9.1%, 2.9% 49.9%, 3.0% 50.4%, 12.7% 91.1%, 15.1% 93.4%, 49.8% 100.0%,
-      51.2% 99.9%, 92.3% 86.9%, 94.4% 84.3%, 100.0% 40.3%, 99.9% 38.9%, 88.3% 2.1%,
-      84.9% 0.0%, 41.3% 7.4%);
+    top: 47.21%;
+    left: 60.54%;
+    width: 40.18%;
+    height: 50.12%;
+  }
+
+  #encrypta::before {
+    background: url("images/rock-encrypta.webp") center / 100% 100%;
   }
 
   #site {
-    top: 50.1%;
-    left: 9.4%;
-    width: 51.7%;
-    height: 38.6%;
-    clip-path: polygon(
-      2.3% 13.3%, 0.0% 17.9%, 3.4% 65.1%, 5.0% 68.5%, 51.1% 89.6%, 51.3% 89.7%, 89.9% 100.0%,
-      92.4% 97.3%, 99.9% 57.3%, 100.0% 55.6%, 97.9% 3.7%, 95.2% 0.0%, 56.3% 15.9%);
+    top: 52.21%;
+    left: 8.84%;
+    width: 51.88%;
+    height: 38.02%;
+  }
+
+  #site::before {
+    background: url("images/rock-site.webp") center / 100% 100%;
   }
 
   #store {
@@ -510,18 +532,21 @@ p.lead {
   }
 
   #site {
-    padding: 0 3.4rem 2.4rem 3.6rem;
+    padding: 0 3.4rem 3.8rem 3.6rem;
   }
 
-  /* The rest of the wall, drawn on the same sheet as the rocks above, so every
-     joint carries on to the edge of the screen. It has four empty sockets in
-     exactly the shapes of the project rocks. */
-  .wall::before {
+  /* both pictures cover the same area, wider than the page, and leave four
+     empty sockets in exactly the shapes of the project stones */
+  .wall::before, .wall::after {
     top: -45%;
     bottom: -35%;
     left: -75%;
     right: -75%;
-    background: url("images/wall-projects.svg") center / 100% 100%;
+    background: url("images/wall-wide.webp") center / 100% 100%;
+  }
+
+  .wall::after {
+    background-image: url("images/gold-wide.webp");
   }
 
   #projects::before {
@@ -699,13 +724,14 @@ address {
       animation-range: entry 60% cover 50%;
     }
 
-    /* the mortar pours down, always just behind the rocks that have landed */
-    #experience .content::before, #leadership ul::before {
-      -webkit-mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
-      mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
+    /* the gold pours down the joints, just behind the stones that have landed.
+       A mask (extra) hides the part of the gold that is not poured yet. */
+    .wall::after, #experience .content::before, #leadership ul::before {
+      -webkit-mask: linear-gradient(#000000 calc(100% - 90px), transparent) no-repeat top / 100% calc(100% + 90px);
+      mask: linear-gradient(#000000 calc(100% - 90px), transparent) no-repeat top / 100% calc(100% + 90px);
       animation: pour linear both;
       animation-timeline: view();
-      animation-range: cover 430px cover calc(100% - 100vh + 430px);
+      animation-range: cover 340px cover calc(100% - 100vh + 430px);
     }
 
     /* the wall drifts behind the glass form */
@@ -849,8 +875,64 @@ address {
     height: 1360px;
   }
 
-  .wall::before {
-    background-image: url("images/wall-projects-tablet.svg");
+  .wall::before, .wall::after {
+    top: -30%;
+    bottom: -25%;
+    left: -16%;
+    right: -16%;
+    background-image: url("images/wall-tablet.webp");
+  }
+
+  .wall::after {
+    background-image: url("images/gold-tablet.webp");
+  }
+
+  #store {
+    top: -0.08%;
+    left: 1.00%;
+    width: 61.86%;
+    height: 55.82%;
+  }
+
+  #store::before {
+    background: url("images/rock-store-tablet.webp") center / 100% 100%;
+  }
+
+  #council {
+    top: 0.37%;
+    left: 59.49%;
+    width: 40.02%;
+    height: 49.81%;
+  }
+
+  #council::before {
+    background: url("images/rock-council-tablet.webp") center / 100% 100%;
+  }
+
+  #encrypta {
+    top: 47.43%;
+    left: 60.19%;
+    width: 39.43%;
+    height: 49.55%;
+  }
+
+  #encrypta::before {
+    background: url("images/rock-encrypta-tablet.webp") center / 100% 100%;
+  }
+
+  #site {
+    top: 50.75%;
+    left: 8.11%;
+    width: 53.36%;
+    height: 37.92%;
+  }
+
+  #site::before {
+    background: url("images/rock-site-tablet.webp") center / 100% 100%;
+  }
+
+  #council {
+    padding-left: 3rem;
   }
 
   /* this rock is cut away at the bottom left, so its text sits higher */
@@ -937,38 +1019,25 @@ address {
     padding: 2.6rem 1.4rem;
   }
 
-  .stone {
-    clip-path: polygon(
-      0 18px, 30% 4px, 58% 22px, 80% 6px, calc(100% - 6px) 16px,
-      100% 55%, calc(100% - 8px) calc(100% - 14px),
-      71% calc(100% - 2px), 47% calc(100% - 20px), 22% calc(100% - 4px), 8px calc(100% - 16px),
-      3px 60%);
-  }
-
-  .stone:nth-of-type(even) {
-    clip-path: polygon(
-      8px 8px, 22% 20px, 47% 4px, 71% 22px, calc(100% - 8px) 10px,
-      calc(100% - 2px) 40%, calc(100% - 6px) calc(100% - 8px),
-      80% calc(100% - 18px), 58% calc(100% - 2px), 30% calc(100% - 20px), 0 calc(100% - 6px),
-      5px 50%);
+  #projects::before, #contact::before {
+    background: url("images/wall-phone.webp") top center / 520px;
   }
 
   .stone + .stone {
-    margin-top: -14px;
+    margin-top: -5px;
   }
 
-  .wall::before {
-    top: -4px;
-    bottom: -4px;
-    left: -9px;
-    right: -9px;
-    background: linear-gradient(rgba(30, 23, 18, 0.5), rgba(30, 23, 18, 0.5)), url("images/mortar.webp") 0 0 / 160px;
-    clip-path: polygon(0 14px, 30% 0, 58% 14px, 80% 0, 100% 10px, 99% 50%, 100% calc(100% - 8px), 71% 100%, 47% calc(100% - 14px), 22% 100%, 1% calc(100% - 10px), 0 50%);
+  .wall::after {
+    top: 40px;
+    bottom: 40px;
+    left: 24px;
+    right: 24px;
+    background: url("images/gold.webp") 0 0 / 600px;
   }
 
   #education .content, #skills .content {
     margin: 0 -0.75rem;
-    padding: 2.4rem 0.9rem 3.2rem 0.9rem;
+    padding: 2.4rem 1.15rem 3.2rem 1.15rem;
   }
 
   fieldset {
