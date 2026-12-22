@@ -6,36 +6,45 @@
   <meta name="description" content="Resume of Parv Jain, BMS student at IIM Kozhikode">
   <meta name="author" content="Parv Jain">
   <title>Parv Jain | Resume</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Header: name, title and navigation -->
-  <header>
-    <h1>Parv Jain</h1>
-    <p><strong>BMS (Honours with Research) Student, IIM Kozhikode</strong> | Kochi, Kerala</p>
-    <nav>
-      <a href="#about">About</a> |
-      <a href="#experience">Experience</a> |
-      <a href="#projects">Projects</a> |
-      <a href="#education">Education</a> |
-      <a href="#leadership">Leadership</a> |
-      <a href="#skills">Skills</a> |
-      <a href="#contact">Contact</a>
-    </nav>
+  <!-- Header: name, tagline and photo -->
+  <header id="top">
+    <div class="intro">
+      <h1>Parv Jain</h1>
+      <p class="tagline">BMS (Honours with Research) student at <span class="accent">IIM Kozhikode</span></p>
+      <p>Kochi, Kerala</p>
+    </div>
+    <figure>
+      <img src="images/profile.webp" alt="Portrait of Parv Jain smiling, wearing a black blazer and shirt in front of a stone wall" width="280" height="280">
+      <figcaption>Class of 2029</figcaption>
+    </figure>
   </header>
+
+  <!-- Navigation bar -->
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
   <hr>
 
   <main>
 
-    <!-- Photo and professional summary -->
+    <!-- Professional summary -->
     <section id="about">
       <h2>About Me</h2>
-      <figure>
-        <img src="images/profile.jpg" alt="Portrait of Parv Jain smiling, wearing a black blazer and shirt in front of a stone wall" width="200" height="200">
-        <figcaption>Parv Jain</figcaption>
-      </figure>
-      <p>
+      <p class="lead">
         I am a management student at IIM Kozhikode, pursuing a BMS (Honours with Research)
         alongside an online BBA in Digital Business &amp; Entrepreneurship from IIM Bangalore.
         I have worked in the founder's office at two early-stage startups and digitised
@@ -51,9 +60,9 @@
     <section id="experience">
       <h2>Work Experience</h2>
 
-      <article>
+      <article class="job">
         <h3>Founder's Office &ndash; HRDYAM</h3>
-        <p><em>Startup, Remote</em> | <time datetime="2026-06">Jun 2026</time> &ndash; <time datetime="2026-11">Nov 2026</time></p>
+        <p class="meta"><span class="dates"><time datetime="2026-06">Jun 2026</time> &ndash; <time datetime="2026-11">Nov 2026</time></span> <em>Startup, Remote</em></p>
         <ul>
           <li>Built investor pitch decks for early-stage fundraising, turning the business model and market opportunity into an investment story</li>
           <li>Evaluated government funding schemes (grant and seed-fund routes) against HRDYAM's stage and sector, and shortlisted eligible options for the fundraising roadmap</li>
@@ -62,9 +71,9 @@
         </ul>
       </article>
 
-      <article>
+      <article class="job">
         <h3>Business Development &amp; Social Media Manager &ndash; Kanchan Jewellers</h3>
-        <p><em>Navi Mumbai, Hybrid</em> | <time datetime="2026-02">Feb 2026</time> &ndash; <time datetime="2026-05">May 2026</time></p>
+        <p class="meta"><span class="dates"><time datetime="2026-02">Feb 2026</time> &ndash; <time datetime="2026-05">May 2026</time></span> <em>Navi Mumbai, Hybrid</em></p>
         <ul>
           <li>Digitised store operations with POS billing and RFID inventory tagging, cutting stock audits from a full day to about an hour and billing time from several minutes to under one</li>
           <li>Built an MIS dashboard and admin panel giving the owners one view of key business metrics</li>
@@ -72,9 +81,9 @@
         </ul>
       </article>
 
-      <article>
+      <article class="job">
         <h3>Founder's Office &ndash; Encrypta</h3>
-        <p><em>Startup, Remote</em> | <time datetime="2025-09">Sep 2025</time> &ndash; <time datetime="2026-01">Jan 2026</time></p>
+        <p class="meta"><span class="dates"><time datetime="2025-09">Sep 2025</time> &ndash; <time datetime="2026-01">Jan 2026</time></span> <em>Startup, Remote</em></p>
         <ul>
           <li>Drove business development by identifying and pitching prospective clients and partners</li>
           <li>Redesigned the encrypta.in landing page based on a structured visual design audit</li>
@@ -88,28 +97,30 @@
     <!-- Projects -->
     <section id="projects">
       <h2>Projects</h2>
+      <div class="cards">
 
-      <article>
+      <article class="card featured">
         <h3>Store Digitisation &amp; MIS Dashboard &ndash; Kanchan Jewellers</h3>
         <p>Rolled out digital billing and inventory tagging, and built a dashboard and admin panel that gives the owners one view of key business metrics. Stock audits went from a full day to about an hour.</p>
-        <p><strong>Technologies:</strong> POS billing, RFID inventory tagging, MIS dashboard</p>
+        <p class="tools"><strong>Technologies:</strong> POS billing, RFID inventory tagging, MIS dashboard</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Student Council Portal &ndash; IIM Kozhikode</h3>
         <p>Helped build the student council's internal portal and admin panel, moving council administration and day-to-day workflows online.</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Landing Page Redesign &ndash; Encrypta</h3>
         <p>Redesigned the encrypta.in landing page, working from a structured visual redesign audit.</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Personal Resume Website</h3>
-        <p>This website, made for my Website Development course using semantic HTML, tables and a contact form.</p>
-        <p><strong>Technologies:</strong> HTML, GitHub</p>
+        <p>This website, made for my Website Development course with semantic HTML and an external stylesheet using Flexbox, Grid and media queries.</p>
+        <p class="tools"><strong>Technologies:</strong> HTML, CSS, GitHub Pages</p>
       </article>
+      </div>
     </section>
 
     <hr>
@@ -117,7 +128,7 @@
     <!-- Education table -->
     <section id="education">
       <h2>Education</h2>
-      <table border="1" cellpadding="6">
+      <table>
         <caption>Academic qualifications</caption>
         <thead>
           <tr>
@@ -162,14 +173,22 @@
 
       <h3>Year 1 Coursework</h3>
       <dl>
-        <dt>Finance &amp; Accounting</dt>
-        <dd>Introduction to Accounting &amp; Finance, Financial Statements &amp; Business Performance, Management Accounting</dd>
-        <dt>Economics &amp; Quant</dt>
-        <dd>Economic Analysis, Principles of Microeconomics, Business Statistics I&ndash;III, Spreadsheets</dd>
-        <dt>Strategy &amp; Marketing</dt>
-        <dd>Business &amp; Management, Creating &amp; Managing Customers, Design Thinking</dd>
-        <dt>Entrepreneurship</dt>
-        <dd>Exploration into Entrepreneurship, Venturing on a Budget</dd>
+        <div>
+          <dt>Finance &amp; Accounting</dt>
+          <dd>Introduction to Accounting &amp; Finance, Financial Statements &amp; Business Performance, Management Accounting</dd>
+        </div>
+        <div>
+          <dt>Economics &amp; Quant</dt>
+          <dd>Economic Analysis, Principles of Microeconomics, Business Statistics I&ndash;III, Spreadsheets</dd>
+        </div>
+        <div>
+          <dt>Strategy &amp; Marketing</dt>
+          <dd>Business &amp; Management, Creating &amp; Managing Customers, Design Thinking</dd>
+        </div>
+        <div>
+          <dt>Entrepreneurship</dt>
+          <dd>Exploration into Entrepreneurship, Venturing on a Budget</dd>
+        </div>
       </dl>
     </section>
 
@@ -192,7 +211,7 @@
     <!-- Skills table -->
     <section id="skills">
       <h2>Skills</h2>
-      <table border="1" cellpadding="6">
+      <table>
         <caption>Skills by category</caption>
         <thead>
           <tr>
@@ -227,7 +246,7 @@
           <legend>Send me a message</legend>
           <p>
             <label for="name">Name</label><br>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="name" name="name" minlength="2" maxlength="60" required>
           </p>
           <p>
             <label for="email">Email</label><br>
@@ -235,7 +254,7 @@
           </p>
           <p>
             <label for="message">Message</label><br>
-            <textarea id="message" name="message" rows="5" cols="40" required></textarea>
+            <textarea id="message" name="message" rows="5" cols="40" minlength="10" maxlength="1000" required></textarea>
           </p>
           <p>
             <button type="submit">Send</button>
