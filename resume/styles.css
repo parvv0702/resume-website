@@ -1,21 +1,22 @@
-/* Parv Jain - resume styles
+/* Parv Jain - resume styles (HTML and CSS only, no JavaScript)
 
-   Idea: the granite wall in my photo. Dark stone, sand-coloured mortar.
-   granite #262b30 | slate #3a4148 | grey stone #4a525a
-   mortar  #d9b083 | bronze #7a4e22 | line #cfd4d9 | white #ffffff
+   Idea: panes of glass in front of the granite wall in my photo.
+   granite #1e2327 | stone #2b3136 | sand #d9b083 | pale sand #ecd0ae
+   text #ffffff    | soft text #c3c9ce
 
-   Lines marked (extra) go slightly beyond the course notes (from MDN). */
+   Parts marked (extra) go beyond the course notes (from MDN):
+   backdrop-filter, @keyframes, animation-timeline, mask-image, object-fit. */
 
 /* ---------- 1. Element selectors: base styles, inherited by children ---------- */
 html {
   font-size: 18px;
-  scroll-behavior: smooth; /* (extra) menu links glide to their section */
+  background-color: #1e2327;
 }
 
 body {
   margin: 0;
-  color: #262b30;
-  background-color: #ffffff;
+  color: #ffffff;
+  background-color: #1e2327;
   font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
@@ -28,26 +29,30 @@ h1, h2, h3, .result {
 }
 
 h1 {
-  font-size: 5rem;
+  font-size: 4.6rem;
   line-height: 1;
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   line-height: 1.25;
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.35;
 }
 
 a {
-  color: #7a4e22;
+  color: #d9b083;
+}
+
+a:hover {
+  color: #ffffff;
 }
 
 ::selection {
-  color: #262b30;
+  color: #1e2327;
   background-color: #d9b083;
 }
 
@@ -56,178 +61,262 @@ hr {
   display: none;
 }
 
-/* Keyboard users see a clear outline (extra) */
+/* Keyboard users see a clear outline */
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 3px solid #d9b083;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Hidden above the page until reached with the Tab key */
 .skip {
-  position: absolute;
+  position: fixed;
   top: -100px;
   left: 1rem;
-  z-index: 2;
+  z-index: 4;
   padding: 0.6rem 1rem;
-  color: #262b30;
+  color: #1e2327;
   background-color: #d9b083;
+  border-radius: 999px;
 }
 
 .skip:focus {
   top: 0.5rem;
 }
 
-/* ---------- 2. Navigation bar: flexbox + sticky ---------- */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background-color: #262b30;
+/* ---------- 2. Glass: one recipe shared by every pane (extra) ---------- */
+/* blur + saturate frosts whatever is behind the pane;
+   the inset shadows are the light caught on its bevelled edge */
+nav ul, .intro, .stone, fieldset {
+  background-color: rgba(30, 35, 39, 0.5);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.09));
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 1px 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 0 22px rgba(255, 255, 255, 0.07),
+    0 18px 45px rgba(0, 0, 0, 0.35);
 }
 
-/* calc() centres a 1120px column while the background stays full width */
+/* ---------- 3. Navigation: a floating glass bar ---------- */
+nav {
+  position: fixed;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
 nav ul {
   display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0 calc(50% - 560px);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.35rem;
+  border-radius: 999px;
   list-style: none;
-}
-
-nav li {
-  margin-right: 1.9rem;
-}
-
-/* pushes Contact to the far right */
-nav li:last-of-type {
-  margin-left: auto;
-  margin-right: 0;
 }
 
 nav a {
   display: inline-block;
-  padding: 0.85rem 0 0.7rem 0;
+  padding: 0.5rem 1.05rem;
   color: #ffffff;
-  border-bottom: 3px solid #262b30;
+  border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.15s; /* (extra) */
+  transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover {
-  border-bottom-color: #d9b083;
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
-nav a:active {
-  color: #d9b083;
+nav a:active, nav li:last-of-type a:hover {
+  color: #1e2327;
+  background-color: #ecd0ae;
 }
 
-/* ---------- 3. Header: flexbox, photo runs to the edge of the screen ---------- */
+nav li:last-of-type a {
+  color: #1e2327;
+  background-color: #d9b083;
+}
+
+/* ---------- 4. Header: photo, stone wall and a glass pane ---------- */
 #top {
+  position: relative;
   display: flex;
-  min-height: calc(100vh - 60px);
-  color: #ffffff;
-  background-color: #262b30;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(rgba(30, 35, 39, 0.72), rgba(30, 35, 39, 0.72)), url("images/wall.webp") left center / cover;
+}
+
+/* the mask fades the photo's left edge into the wall behind it */
+#top > img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000000 30%);
+  mask-image: linear-gradient(to right, transparent, #000000 30%);
+}
+
+/* shade at the bottom so the header melts into the page */
+#top::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background-image: linear-gradient(transparent, #1e2327);
 }
 
 .intro {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-  padding: 3rem 3rem 3rem calc(50vw - 560px);
-}
-
-#top > img {
-  width: 48%;
-  height: auto;
-  object-fit: cover; /* (extra) fills the space without stretching the photo */
+  position: relative;
+  z-index: 1;
+  width: 520px;
+  margin-left: calc(50vw - 560px);
+  padding: 2.75rem 2.5rem;
+  border-radius: 32px;
 }
 
 .tagline {
-  max-width: 26rem;
-  margin: 1.5rem 0 2rem 0;
-  font-size: 1.35rem;
+  margin: 1.4rem 0 2rem 0;
+  font-size: 1.3rem;
   line-height: 1.45;
 }
 
 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin: 0;
 }
 
-/* Multiple classes: .button sets the shape, .primary changes the colour */
+/* ---------- 5. Buttons: a glass pill with light that sweeps across ---------- */
 .button, button {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.6rem;
   color: #ffffff;
-  background-color: #262b30;
-  border: 2px solid #d9b083;
-  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 0;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.3);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s; /* (extra) */
-}
-
-.button + .button {
-  margin-left: 0.6rem;
+  transition: background-color 0.2s, scale 0.16s ease-out;
 }
 
 .button:hover {
-  background-color: #4a525a;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.24);
 }
 
 .button.primary, button {
-  color: #262b30;
+  color: #1e2327;
   background-color: #d9b083;
 }
 
 .button.primary:hover, button:hover {
+  color: #1e2327;
   background-color: #ecd0ae;
 }
 
 .button:active, button:active {
-  border-color: #ffffff;
+  scale: 0.96;
 }
 
-/* ---------- 4. Sections: grid, heading on the left, content on the right ---------- */
+/* the streak of light waits outside the left edge */
+.button::after, button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background-image: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: translateX(-110%);
+}
+
+/* ---------- 6. Sections: grid, heading on the left, content on the right ---------- */
 section {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 270px 1fr;
   gap: 1.5rem 3rem;
-  padding: 5rem calc(50% - 560px) 0 calc(50% - 560px);
+  padding: 7rem calc(50% - 560px) 1rem calc(50% - 560px);
 }
 
 /* the heading stays beside its content while you scroll */
 section > h2 {
   position: sticky;
-  top: 5rem;
+  top: 7rem;
   align-self: start;
 }
 
 p.lead {
   margin: 0;
-  font-size: 1.45rem;
-  line-height: 1.5;
+  font-size: 1.75rem;
+  line-height: 1.45;
 }
 
-/* adjacent sibling: only jobs that follow another job get a divider */
+/* ---------- 7. Work experience: a timeline ---------- */
+#experience .content {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+/* the line down the side */
+#experience .content::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  background-color: #d9b083;
+  transform-origin: top;
+}
+
+.job {
+  position: relative;
+}
+
 .job + .job {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #cfd4d9;
+  margin-top: 3.5rem;
+}
+
+/* a dot on the line for each job */
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: calc(-2.5rem - 1px);
+  width: 14px;
+  height: 14px;
+  background-color: #d9b083;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #1e2327;
 }
 
 .meta {
   display: flex;
   justify-content: space-between;
   margin: 0.2rem 0 0.8rem 0;
+  color: #c3c9ce;
 }
 
 .dates {
-  color: #7a4e22;
+  color: #d9b083;
   font-weight: 600;
 }
 
@@ -237,20 +326,55 @@ p.lead {
 }
 
 .job li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
-/* ---------- 5. Projects: a stone wall made with grid-template-areas ---------- */
+/* ---------- 8. Projects: glass panes in front of the wall ---------- */
+#projects, #contact {
+  position: relative;
+  overflow: clip;
+  margin-top: 6rem;
+  padding-bottom: 7rem;
+}
+
+/* the wall, taller than its section so it can drift while scrolling */
+#projects::before, #contact::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(30, 35, 39, 0.35), rgba(30, 35, 39, 0.35)), url("images/wall.webp") center / cover;
+}
+
+/* z-index: 0 keeps the wall above the page colour but behind the panes */
+#projects, #contact {
+  z-index: 0;
+}
+
+/* fades the wall into the page above and below */
+#projects::after, #contact::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  background-image: linear-gradient(#1e2327, transparent 22%, transparent 80%, #1e2327);
+}
+
 #projects {
   grid-template-columns: 1fr;
 }
 
 #projects > h2 {
   position: static;
-  font-size: 2.4rem;
+  font-size: 3.2rem;
 }
 
-/* the sand background shows through the gaps, like mortar */
 .wall {
   display: grid;
   grid-template-columns: 1fr 1fr 1.1fr;
@@ -258,20 +382,21 @@ p.lead {
     "store store council"
     "store store encrypta"
     "site  site  encrypta";
-  gap: 12px;
-  padding: 12px;
-  background-color: #d9b083;
-  border-radius: 6px;
+  gap: 18px;
 }
 
 .stone {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.75rem;
-  color: #ffffff;
-  background-color: #262b30;
-  border-radius: 4px 12px 5px 9px;
+  padding: 2rem;
+  border-radius: 28px;
+  transition: translate 0.25s ease-out, background-color 0.25s;
+}
+
+.stone:hover {
+  translate: 0 -6px;
+  background-color: rgba(30, 35, 39, 0.38);
 }
 
 .stone p {
@@ -284,7 +409,7 @@ p.lead {
 
 .stone p.result {
   margin: 1.2rem 0 0.8rem 0;
-  font-size: 2.4rem;
+  font-size: 2.3rem;
   line-height: 1.15;
 }
 
@@ -294,23 +419,17 @@ p.lead {
 
 #council {
   grid-area: council;
-  background-color: #4a525a;
-  border-radius: 10px 4px 12px 5px;
 }
 
 #encrypta {
   grid-area: encrypta;
-  background-color: #3a4148;
-  border-radius: 5px 11px 4px 10px;
 }
 
 #site {
   grid-area: site;
-  background-color: #4a525a;
-  border-radius: 9px 5px 10px 4px;
 }
 
-/* ---------- 6. Tables and coursework ---------- */
+/* ---------- 9. Tables and coursework ---------- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -319,22 +438,23 @@ table {
 
 caption {
   padding-bottom: 0.5rem;
-  color: #4a525a;
+  color: #c3c9ce;
   text-align: left;
 }
 
 th, td {
-  padding: 0.7rem 1rem 0.7rem 0;
-  border-bottom: 1px solid #cfd4d9;
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   vertical-align: top;
 }
 
 thead th {
-  border-bottom: 3px solid #d9b083;
+  border-bottom: 2px solid #d9b083;
 }
 
 tfoot td {
   border-bottom: 0;
+  color: #c3c9ce;
 }
 
 /* first and last columns: keep years and marks on one line */
@@ -343,7 +463,7 @@ tfoot td {
 }
 
 #education h3 {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 dl {
@@ -354,7 +474,7 @@ dl {
 }
 
 dt {
-  color: #7a4e22;
+  color: #d9b083;
   font-weight: 600;
 }
 
@@ -362,7 +482,7 @@ dd {
   margin: 0;
 }
 
-/* ---------- 7. Leadership: flat list, bold title above each line ---------- */
+/* ---------- 10. Leadership ---------- */
 #leadership ul {
   margin: 0;
   padding: 0;
@@ -370,36 +490,35 @@ dd {
 }
 
 #leadership li + li {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid #cfd4d9;
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 #leadership strong {
   display: block;
+  font-size: 1.15rem;
 }
 
-/* ---------- 8. Contact and footer ---------- */
-#contact {
-  margin-top: 5rem;
-  padding-bottom: 3rem;
-  color: #ffffff;
-  background-color: #262b30;
-}
-
+/* ---------- 11. Contact and footer ---------- */
 fieldset {
   margin: 0;
-  padding: 0;
+  padding: 2.25rem;
   border: 0;
+  border-radius: 28px;
 }
 
+/* float keeps the legend inside the pane instead of on its edge */
 legend {
+  float: left;
+  width: 100%;
   padding: 0;
   font-size: 1.45rem;
 }
 
 fieldset p {
-  margin: 0.4rem 0 1.1rem 0;
+  clear: both;
+  margin: 0 0 1.1rem 0;
 }
 
 label {
@@ -407,47 +526,168 @@ label {
 }
 
 input, textarea {
-  width: calc(100% - 1.6rem - 2px);
-  padding: 0.7rem 0.8rem;
-  color: #262b30;
-  background-color: #ffffff;
-  border: 1px solid #ffffff;
-  border-radius: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.8rem 1rem;
+  color: #ffffff;
+  background-color: rgba(20, 24, 27, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
   font-family: inherit;
   font-size: 1rem;
 }
 
 footer {
   padding: 2rem calc(50% - 560px) 3rem calc(50% - 560px);
-  color: #ffffff;
-  background-color: #262b30;
-}
-
-footer a {
-  color: #d9b083;
-}
-
-footer a:hover {
-  color: #ffffff;
+  color: #c3c9ce;
 }
 
 address {
   font-style: normal;
 }
 
-/* ---------- 9. Responsive design ---------- */
-/* Small laptops and tablets: side padding replaces the centred column */
-@media (max-width: 1170px) {
-  nav ul {
-    padding: 0 1.5rem;
+/* ---------- 12. Motion (extra) ---------- */
+/* Only for people who have not switched off animation in their settings */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 
+  .button:hover::after, button:hover::after {
+    transform: translateX(240%);
+    transition: transform 0.7s ease-out;
+  }
+
+  /* once, when the page opens */
   .intro {
-    padding: 2rem 1.5rem;
+    animation: arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  h1 {
-    font-size: 3.8rem;
+  /* Scroll animations: the scrollbar plays them instead of a clock.
+     Browsers without support simply show the finished page. */
+  @supports (animation-timeline: view()) {
+    /* sand line across the top: how far down the page you are */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      height: 3px;
+      background-color: #d9b083;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* the photo moves slower than the page and gently zooms */
+    #top > img {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* the About paragraph lights up as you read down it */
+    p.lead {
+      color: transparent;
+      background-image: linear-gradient(#ffffff 45%, #929ba2 55%);
+      background-size: 100% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+
+    /* the timeline draws itself */
+    #experience .content::before {
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 0%;
+    }
+
+    /* the wall drifts behind the glass */
+    #projects::before, #contact::before {
+      animation: wall-drift linear both;
+      animation-timeline: view();
+    }
+
+    /* the panes slide in from their own side and lock together */
+    .stone {
+      animation: from-left linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    #council, #encrypta {
+      animation-name: from-right;
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(18%) scale(1.12);
+  }
+}
+
+@keyframes light-up {
+  from {
+    background-position: 0 100%;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes wall-drift {
+  from {
+    transform: translateY(-9%);
+  }
+
+  to {
+    transform: translateY(9%);
+  }
+}
+
+@keyframes from-left {
+  from {
+    transform: translate(-140px, 90px) rotate(-5deg);
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translate(140px, 130px) rotate(6deg);
+  }
+}
+
+/* ---------- 13. Responsive design ---------- */
+@media (max-width: 1170px) {
+  .intro {
+    margin-left: 1.5rem;
   }
 
   section, footer {
@@ -456,59 +696,82 @@ address {
   }
 
   section {
-    grid-template-columns: 190px 1fr;
+    grid-template-columns: 200px 1fr;
     gap: 1.5rem 2rem;
+  }
+
+  section > h2 {
+    font-size: 1.25rem;
   }
 }
 
-/* Phones: one column, and the wall becomes a stack */
+/* Tablets and phones: full-width photo with the pane across the bottom */
+@media (max-width: 1000px) {
+  #top {
+    align-items: flex-end;
+  }
+
+  #top > img {
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .intro {
+    width: auto;
+    margin: 0 1.5rem 2rem 1.5rem;
+    padding: 2rem;
+  }
+}
+
+/* Phones: one column */
 @media (max-width: 750px) {
   html {
     font-size: 17px;
   }
 
   nav {
-    position: static;
+    top: 0.6rem;
   }
 
+  /* the bar slides sideways if the links do not fit */
   nav ul {
-    padding: 0 1.25rem;
+    width: auto;
+    margin: 0 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  nav li {
-    margin-right: 1.4rem;
-  }
-
+  /* Contact stays in view while the other links slide under it */
   nav li:last-of-type {
-    margin-left: 0;
+    position: sticky;
+    right: 0;
   }
 
-  #top {
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  #top > img {
-    width: 100%;
-  }
-
-  .intro {
-    padding: 2rem 1.25rem 2.25rem 1.25rem;
+  nav a {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
   }
 
   h1 {
-    font-size: 3rem;
+    font-size: 2.6rem;
+  }
+
+  .intro {
+    margin: 0 0.9rem 1.2rem 0.9rem;
+    padding: 1.5rem;
+    border-radius: 26px;
   }
 
   .tagline {
-    margin: 1rem 0 1.5rem 0;
-    font-size: 1.2rem;
+    margin: 0.8rem 0 1.2rem 0;
+    font-size: 1.1rem;
   }
 
   section, #projects {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-    padding-top: 3.25rem;
+    padding-top: 5rem;
   }
 
   section, footer {
@@ -516,13 +779,26 @@ address {
     padding-right: 1.25rem;
   }
 
+  #projects, #contact {
+    margin-top: 3rem;
+    padding-bottom: 5rem;
+  }
+
   section > h2, #projects > h2 {
     position: static;
-    font-size: 1.7rem;
+    font-size: 1.9rem;
   }
 
   p.lead {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  #experience .content {
+    padding-left: 1.75rem;
+  }
+
+  .job::before {
+    left: calc(-1.75rem - 1px);
   }
 
   .meta {
@@ -532,12 +808,12 @@ address {
   .wall {
     grid-template-columns: 1fr;
     grid-template-areas: "store" "council" "encrypta" "site";
-    gap: 8px;
-    padding: 8px;
+    gap: 14px;
   }
 
-  .stone {
-    padding: 1.25rem;
+  .stone, fieldset {
+    padding: 1.4rem;
+    border-radius: 24px;
   }
 
   .stone p.result {
@@ -566,13 +842,11 @@ address {
   }
 }
 
-/* People who switch off animation in their settings (extra) */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  nav a, .button, button {
-    transition: none;
+/* People who ask their device for less see-through effects (extra) */
+@media (prefers-reduced-transparency: reduce) {
+  nav ul, .intro, .stone, .stone:hover, fieldset {
+    background-color: #2b3136;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
