@@ -876,6 +876,11 @@ address {
   .wall {
     height: 1300px;
   }
+
+  /* this rock is cut away at the bottom left, so its text sits higher */
+  #site {
+    padding-bottom: 6rem;
+  }
 }
 
 /* Phones: one column */
