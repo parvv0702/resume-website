@@ -874,12 +874,12 @@ address {
 /* Tablets: a taller wall, because narrow rocks need more lines */
 @media (min-width: 751px) and (max-width: 1000px) {
   .wall {
-    height: 1300px;
+    height: 1360px;
   }
 
   /* this rock is cut away at the bottom left, so its text sits higher */
   #site {
-    padding-bottom: 6rem;
+    padding-bottom: 3.4rem;
   }
 }
 
