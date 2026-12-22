@@ -295,7 +295,7 @@ p.lead {
   z-index: -1;
   background:
     linear-gradient(150deg, rgba(58, 65, 71, 0.72), rgba(24, 28, 32, 0.86)),
-    url("images/granite.webp");
+    url("images/granite.webp") 0 0 / 300px;
   clip-path: inherit;
 }
 
@@ -333,9 +333,9 @@ p.lead {
   position: absolute;
   top: 30px;
   bottom: 30px;
-  left: 14px;
-  right: 14px;
-  background-image: url("images/mortar.webp");
+  left: 8px;
+  right: 8px;
+  background: linear-gradient(rgba(30, 23, 18, 0.34), rgba(30, 23, 18, 0.34)), url("images/mortar.webp") 0 0 / 160px;
 }
 
 .meta {
@@ -367,7 +367,8 @@ p.lead {
   padding-bottom: 7rem;
 }
 
-/* the wall, taller than its section so it can drift while scrolling */
+/* the wall behind the form (and behind the projects on phones): one
+   picture whose edges match, so it can repeat in every direction */
 #projects::before, #contact::before {
   content: "";
   position: absolute;
@@ -375,8 +376,8 @@ p.lead {
   bottom: -15%;
   left: 0;
   right: 0;
-  z-index: -1;
-  background: linear-gradient(rgba(30, 35, 39, 0.5), rgba(30, 35, 39, 0.5)), url("images/wall.webp") center / cover;
+  z-index: -3;
+  background: url("images/wall-tile.svg") top center / 1400px 1000px;
 }
 
 /* z-index: 0 keeps the wall above the page colour but behind the panes */
@@ -393,7 +394,7 @@ p.lead {
   left: 0;
   right: 0;
   z-index: -1;
-  background-image: linear-gradient(#1e2327, transparent 22%, transparent 80%, #1e2327);
+  background-image: linear-gradient(#1e2327, rgba(30, 35, 39, 0.25) 22%, rgba(30, 35, 39, 0.1) 80%, #1e2327);
 }
 
 #projects {
@@ -405,15 +406,15 @@ p.lead {
   font-size: 3.2rem;
 }
 
-/* mortar behind the rocks */
 .wall {
   position: relative;
 }
 
+/* the hollow in the wall that the rocks slide into */
 .wall::before {
   content: "";
   position: absolute;
-  background-image: url("images/mortar.webp");
+  z-index: -2;
 }
 
 .stone {
@@ -509,38 +510,22 @@ p.lead {
   }
 
   #site {
-    padding: 0 3.4rem 1rem 3.6rem;
+    padding: 0 3.4rem 2.4rem 3.6rem;
   }
 
+  /* The rest of the wall, drawn on the same sheet as the rocks above, so every
+     joint carries on to the edge of the screen. It has four empty sockets in
+     exactly the shapes of the project rocks. */
   .wall::before {
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    clip-path: polygon(
-      1.2% 63.3%, 3.4% 85.5%, 9.3% 95.3%, 29.5% 98.7%, 55.2% 97.9%, 65.6% 92.8%, 80.3% 96.4%,
-      96.8% 89.6%, 99.0% 66.6%, 94.0% 45.8%, 99.0% 26.1%, 96.8% 5.6%, 80.3% 1.4%, 59.3% 3.8%,
-      29.5% 1.3%, 2.9% 5.1%, 1.0% 43.0%);
+    top: -45%;
+    bottom: -35%;
+    left: -75%;
+    right: -75%;
+    background: url("images/wall-projects.svg") center / 100% 100%;
   }
 
-  /* three small rocks that fill the holes, like the ones in the photo */
-  .wall::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background:
-      linear-gradient(150deg, rgba(92, 100, 107, 0.6), rgba(30, 35, 39, 0.75)),
-      url("images/granite.webp");
-    clip-path: polygon(
-      2.7% 47.5%, 1.5% 47.1%, 0.8% 48.6%, 0.9% 63.3%, 0.9% 63.5%, 2.8% 81.8%, 4.7% 82.7%,
-      9.7% 77.1%, 10.1% 75.7%, 8.1% 55.3%, 7.8% 54.4%, 2.7% 47.5%, 11.4% 77.8%, 10.4% 78.1%,
-      4.3% 85.1%, 4.2% 87.3%, 8.9% 95.2%, 9.7% 95.7%, 29.4% 99.0%, 29.6% 99.0%, 54.1% 98.3%,
-      55.2% 97.1%, 56.1% 92.0%, 55.2% 90.0%, 35.6% 86.1%, 11.4% 77.8%, 62.5% 79.7%,
-      61.4% 78.5%, 60.3% 79.6%, 57.7% 89.8%, 57.6% 89.9%, 56.7% 94.9%, 58.2% 96.8%,
-      64.0% 93.9%, 64.7% 92.1%, 62.5% 79.7%, 11.4% 77.8%, 2.7% 47.5%);
+  #projects::before {
+    display: none;
   }
 }
 
@@ -715,7 +700,7 @@ address {
     }
 
     /* the mortar pours down, always just behind the rocks that have landed */
-    .wall::before, #experience .content::before, #leadership ul::before {
+    #experience .content::before, #leadership ul::before {
       -webkit-mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
       mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
       animation: pour linear both;
@@ -723,13 +708,14 @@ address {
       animation-range: cover 430px cover calc(100% - 100vh + 430px);
     }
 
-    /* the wall drifts behind the glass */
-    #projects::before, #contact::before {
+    /* the wall drifts behind the glass form */
+    #contact::before {
       animation: wall-drift linear both;
       animation-timeline: view();
     }
 
-    /* every rock slides in from its own side, bumps its neighbour and settles */
+    /* every rock slides in from its own side, bumps its neighbour and settles
+       into its socket */
     .stone, .job, #leadership li, #education .content, #skills .content {
       animation: from-left linear both;
       animation-timeline: view();
@@ -738,13 +724,6 @@ address {
 
     #council, #encrypta, .job:nth-of-type(even), #leadership li:nth-of-type(even), #skills .content {
       animation-name: from-right;
-    }
-
-    /* last, the small rocks drop into the holes */
-    .wall::after {
-      animation: drop-in linear both;
-      animation-timeline: view();
-      animation-range: cover 850px cover 1100px;
     }
   }
 }
@@ -815,13 +794,6 @@ address {
   }
 }
 
-@keyframes drop-in {
-  from {
-    opacity: 0;
-    transform: translateY(90px) scale(1.06);
-  }
-}
-
 /* ---------- 13. Responsive design ---------- */
 @media (max-width: 1170px) {
   .intro {
@@ -875,6 +847,10 @@ address {
 @media (min-width: 751px) and (max-width: 1000px) {
   .wall {
     height: 1360px;
+  }
+
+  .wall::before {
+    background-image: url("images/wall-projects-tablet.svg");
   }
 
   /* this rock is cut away at the bottom left, so its text sits higher */
@@ -982,10 +958,12 @@ address {
   }
 
   .wall::before {
-    top: 30px;
-    bottom: 30px;
-    left: 14px;
-    right: 14px;
+    top: -4px;
+    bottom: -4px;
+    left: -9px;
+    right: -9px;
+    background: linear-gradient(rgba(30, 23, 18, 0.5), rgba(30, 23, 18, 0.5)), url("images/mortar.webp") 0 0 / 160px;
+    clip-path: polygon(0 14px, 30% 0, 58% 14px, 80% 0, 100% 10px, 99% 50%, 100% calc(100% - 8px), 71% 100%, 47% calc(100% - 14px), 22% 100%, 1% calc(100% - 10px), 0 50%);
   }
 
   #education .content, #skills .content {
