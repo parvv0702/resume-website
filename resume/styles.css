@@ -1,11 +1,13 @@
 /* Parv Jain - resume styles (HTML and CSS only, no JavaScript)
 
-   Idea: panes of glass in front of the granite wall in my photo.
+   Idea: the granite wall in my photo. Content is cut into rocks that slide
+   together as you scroll, with sand mortar between them. Things you use
+   (menu, buttons, form) are panes of glass.
    granite #1e2327 | stone #2b3136 | sand #d9b083 | pale sand #ecd0ae
    text #ffffff    | soft text #c3c9ce
 
    Parts marked (extra) go beyond the course notes (from MDN):
-   backdrop-filter, @keyframes, animation-timeline, mask-image, object-fit. */
+   clip-path, backdrop-filter, @keyframes, animation-timeline, mask-image, object-fit. */
 
 /* ---------- 1. Element selectors: base styles, inherited by children ---------- */
 html {
@@ -51,6 +53,11 @@ a:hover {
   color: #ffffff;
 }
 
+/* rocks waiting off-screen must not make the page scroll sideways */
+main {
+  overflow: clip;
+}
+
 ::selection {
   color: #1e2327;
   background-color: #d9b083;
@@ -86,7 +93,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ---------- 2. Glass: one recipe shared by every pane (extra) ---------- */
 /* blur + saturate frosts whatever is behind the pane;
    the inset shadows are the light caught on its bevelled edge */
-nav ul, .intro, .stone, fieldset {
+nav ul, .intro, fieldset {
   background-color: rgba(30, 35, 39, 0.5);
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.09));
   -webkit-backdrop-filter: blur(14px) saturate(170%);
@@ -269,43 +276,66 @@ p.lead {
   line-height: 1.45;
 }
 
-/* ---------- 7. Work experience: a timeline ---------- */
-#experience .content {
+/* ---------- 7. Rocks: one recipe for every stone on the page (extra) ---------- */
+/* The rock itself is only a bright-to-dark edge, like light on a chipped rim.
+   Its face is the ::before layer, 2px smaller, with granite from my photo. */
+.stone, .job, #leadership li, #education .content, #skills .content {
   position: relative;
-  padding-left: 2.5rem;
+  z-index: 0;
+  background-image: linear-gradient(150deg, #cfd3d6, #6d747a 35%, #14181b);
 }
 
-/* the line down the side */
-#experience .content::before {
+.stone::before, .job::before, #leadership li::before, #education .content::before, #skills .content::before {
   content: "";
   position: absolute;
-  top: 0.6rem;
-  bottom: 0;
-  left: 5px;
-  width: 2px;
-  background-color: #d9b083;
-  transform-origin: top;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  z-index: -1;
+  background:
+    linear-gradient(150deg, rgba(58, 65, 71, 0.72), rgba(24, 28, 32, 0.86)),
+    url("images/granite.webp");
+  clip-path: inherit;
 }
 
-.job {
+/* Slabs: the bottom edge of one has the same zigzag as the top edge of the
+   next, so they fit together at any height. Odd and even slabs swap zigzags. */
+.job, #leadership li, #education .content, #skills .content {
+  padding: 3rem 2.4rem;
+  clip-path: polygon(
+    0 18px, 30% 4px, 58% 22px, 80% 6px, calc(100% - 6px) 16px,
+    100% 55%, calc(100% - 8px) calc(100% - 14px),
+    71% calc(100% - 2px), 47% calc(100% - 20px), 22% calc(100% - 4px), 8px calc(100% - 16px),
+    3px 60%);
+}
+
+.job:nth-of-type(even), #leadership li:nth-of-type(even) {
+  clip-path: polygon(
+    8px 8px, 22% 20px, 47% 4px, 71% 22px, calc(100% - 8px) 10px,
+    calc(100% - 2px) 40%, calc(100% - 6px) calc(100% - 8px),
+    80% calc(100% - 18px), 58% calc(100% - 2px), 30% calc(100% - 20px), 0 calc(100% - 6px),
+    5px 50%);
+}
+
+/* 24px of zigzag overlaps, leaving a 10px gap for the mortar */
+.job + .job, #leadership li + li {
+  margin-top: -14px;
+}
+
+/* mortar behind the slabs, seen only through the gaps */
+#experience .content, #leadership ul {
   position: relative;
 }
 
-.job + .job {
-  margin-top: 3.5rem;
-}
-
-/* a dot on the line for each job */
-.job::before {
+#experience .content::before, #leadership ul::before {
   content: "";
   position: absolute;
-  top: 0.4rem;
-  left: calc(-2.5rem - 1px);
-  width: 14px;
-  height: 14px;
-  background-color: #d9b083;
-  border-radius: 50%;
-  box-shadow: 0 0 0 6px #1e2327;
+  top: 30px;
+  bottom: 30px;
+  left: 14px;
+  right: 14px;
+  background-image: url("images/mortar.webp");
 }
 
 .meta {
@@ -346,7 +376,7 @@ p.lead {
   left: 0;
   right: 0;
   z-index: -1;
-  background: linear-gradient(rgba(30, 35, 39, 0.35), rgba(30, 35, 39, 0.35)), url("images/wall.webp") center / cover;
+  background: linear-gradient(rgba(30, 35, 39, 0.5), rgba(30, 35, 39, 0.5)), url("images/wall.webp") center / cover;
 }
 
 /* z-index: 0 keeps the wall above the page colour but behind the panes */
@@ -375,28 +405,26 @@ p.lead {
   font-size: 3.2rem;
 }
 
+/* mortar behind the rocks */
 .wall {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.1fr;
-  grid-template-areas:
-    "store store council"
-    "store store encrypta"
-    "site  site  encrypta";
-  gap: 18px;
+  position: relative;
+}
+
+.wall::before {
+  content: "";
+  position: absolute;
+  background-image: url("images/mortar.webp");
 }
 
 .stone {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem;
-  border-radius: 28px;
-  transition: translate 0.25s ease-out, background-color 0.25s;
+  justify-content: center;
+  transition: translate 0.25s ease-out;
 }
 
 .stone:hover {
   translate: 0 -6px;
-  background-color: rgba(30, 35, 39, 0.38);
 }
 
 .stone p {
@@ -408,25 +436,112 @@ p.lead {
 }
 
 .stone p.result {
-  margin: 1.2rem 0 0.8rem 0;
-  font-size: 2.3rem;
+  margin: 1rem 0 0.6rem 0;
+  font-size: 2rem;
   line-height: 1.15;
 }
 
-#store {
-  grid-area: store;
-}
+/* Screens wider than a phone: I drew the wall on a 1120 x 820 sheet and
+   turned each rock's corners into percentages, so neighbours share an edge */
+@media (min-width: 751px) {
+  .wall {
+    height: 860px;
+  }
 
-#council {
-  grid-area: council;
-}
+  .stone {
+    position: absolute;
+    box-sizing: border-box;
+  }
 
-#encrypta {
-  grid-area: encrypta;
-}
+  #store {
+    top: 1.0%;
+    left: 0.8%;
+    width: 62.2%;
+    height: 53.8%;
+    clip-path: polygon(
+      4.6% 6.9%, 2.9% 9.6%, 0.0% 76.1%, 0.5% 78.4%, 12.4% 97.2%, 13.7% 98.0%, 60.2% 100.0%,
+      60.6% 99.9%, 93.8% 88.2%, 95.2% 85.8%, 100.0% 42.0%, 100.0% 40.7%, 93.9% 6.5%,
+      92.2% 4.3%, 46.3% 0.0%, 46.0% 0.0%);
+  }
 
-#site {
-  grid-area: site;
+  #council {
+    top: 1.0%;
+    left: 60.4%;
+    width: 38.8%;
+    height: 48.0%;
+    clip-path: polygon(
+      2.6% 4.5%, 0.0% 8.7%, 9.5% 46.1%, 2.0% 94.4%, 4.8% 98.2%, 41.7% 100.0%, 42.4% 100.0%,
+      85.8% 92.1%, 88.2% 90.0%, 99.9% 53.1%, 100.0% 51.6%, 94.6% 11.2%, 92.2% 8.4%,
+      51.7% 0.0%, 50.9% 0.0%);
+  }
+
+  #encrypta {
+    top: 46.8%;
+    left: 61.0%;
+    width: 38.2%;
+    height: 50.0%;
+    clip-path: polygon(
+      3.2% 5.7%, 0.0% 9.1%, 2.9% 49.9%, 3.0% 50.4%, 12.7% 91.1%, 15.1% 93.4%, 49.8% 100.0%,
+      51.2% 99.9%, 92.3% 86.9%, 94.4% 84.3%, 100.0% 40.3%, 99.9% 38.9%, 88.3% 2.1%,
+      84.9% 0.0%, 41.3% 7.4%);
+  }
+
+  #site {
+    top: 50.1%;
+    left: 9.4%;
+    width: 51.7%;
+    height: 38.6%;
+    clip-path: polygon(
+      2.3% 13.3%, 0.0% 17.9%, 3.4% 65.1%, 5.0% 68.5%, 51.1% 89.6%, 51.3% 89.7%, 89.9% 100.0%,
+      92.4% 97.3%, 99.9% 57.3%, 100.0% 55.6%, 97.9% 3.7%, 95.2% 0.0%, 56.3% 15.9%);
+  }
+
+  #store {
+    padding: 0 3.6rem 0 3.2rem;
+  }
+
+  #council {
+    padding: 0 3rem 0 3.4rem;
+  }
+
+  #encrypta {
+    padding: 0 2.8rem 0 3.2rem;
+  }
+
+  #site {
+    padding: 0 3.4rem 1rem 3.6rem;
+  }
+
+  .wall::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    clip-path: polygon(
+      1.2% 63.3%, 3.4% 85.5%, 9.3% 95.3%, 29.5% 98.7%, 55.2% 97.9%, 65.6% 92.8%, 80.3% 96.4%,
+      96.8% 89.6%, 99.0% 66.6%, 94.0% 45.8%, 99.0% 26.1%, 96.8% 5.6%, 80.3% 1.4%, 59.3% 3.8%,
+      29.5% 1.3%, 2.9% 5.1%, 1.0% 43.0%);
+  }
+
+  /* three small rocks that fill the holes, like the ones in the photo */
+  .wall::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background:
+      linear-gradient(150deg, rgba(92, 100, 107, 0.6), rgba(30, 35, 39, 0.75)),
+      url("images/granite.webp");
+    clip-path: polygon(
+      2.7% 47.5%, 1.5% 47.1%, 0.8% 48.6%, 0.9% 63.3%, 0.9% 63.5%, 2.8% 81.8%, 4.7% 82.7%,
+      9.7% 77.1%, 10.1% 75.7%, 8.1% 55.3%, 7.8% 54.4%, 2.7% 47.5%, 11.4% 77.8%, 10.4% 78.1%,
+      4.3% 85.1%, 4.2% 87.3%, 8.9% 95.2%, 9.7% 95.7%, 29.4% 99.0%, 29.6% 99.0%, 54.1% 98.3%,
+      55.2% 97.1%, 56.1% 92.0%, 55.2% 90.0%, 35.6% 86.1%, 11.4% 77.8%, 62.5% 79.7%,
+      61.4% 78.5%, 60.3% 79.6%, 57.7% 89.8%, 57.6% 89.9%, 56.7% 94.9%, 58.2% 96.8%,
+      64.0% 93.9%, 64.7% 92.1%, 62.5% 79.7%, 11.4% 77.8%, 2.7% 47.5%);
+  }
 }
 
 /* ---------- 9. Tables and coursework ---------- */
@@ -489,10 +604,8 @@ dd {
   list-style: none;
 }
 
-#leadership li + li {
-  margin-top: 1.3rem;
-  padding-top: 1.3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+#leadership li {
+  padding: 2.3rem 2.4rem;
 }
 
 #leadership strong {
@@ -601,11 +714,13 @@ address {
       animation-range: entry 60% cover 50%;
     }
 
-    /* the timeline draws itself */
-    #experience .content::before {
-      animation: grow-y linear both;
+    /* the mortar pours down, always just behind the rocks that have landed */
+    .wall::before, #experience .content::before, #leadership ul::before {
+      -webkit-mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
+      mask: linear-gradient(#000000, #000000) no-repeat top / 100% 100%;
+      animation: pour linear both;
       animation-timeline: view();
-      animation-range: entry 30% exit 0%;
+      animation-range: cover 430px cover calc(100% - 100vh + 430px);
     }
 
     /* the wall drifts behind the glass */
@@ -614,15 +729,22 @@ address {
       animation-timeline: view();
     }
 
-    /* the panes slide in from their own side and lock together */
-    .stone {
+    /* every rock slides in from its own side, bumps its neighbour and settles */
+    .stone, .job, #leadership li, #education .content, #skills .content {
       animation: from-left linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0px entry 400px;
     }
 
-    #council, #encrypta {
+    #council, #encrypta, .job:nth-of-type(even), #leadership li:nth-of-type(even), #skills .content {
       animation-name: from-right;
+    }
+
+    /* last, the small rocks drop into the holes */
+    .wall::after {
+      animation: drop-in linear both;
+      animation-timeline: view();
+      animation-range: cover 850px cover 1100px;
     }
   }
 }
@@ -637,12 +759,6 @@ address {
 @keyframes grow-x {
   from {
     transform: scaleX(0);
-  }
-}
-
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
   }
 }
 
@@ -673,14 +789,36 @@ address {
 }
 
 @keyframes from-left {
-  from {
-    transform: translate(-140px, 90px) rotate(-5deg);
+  0% {
+    transform: translate(-160px, 120px) rotate(-7deg);
+  }
+
+  85% {
+    transform: translate(5px, -3px) rotate(0.5deg);
   }
 }
 
 @keyframes from-right {
+  0% {
+    transform: translate(160px, 150px) rotate(8deg);
+  }
+
+  85% {
+    transform: translate(-5px, -3px) rotate(-0.5deg);
+  }
+}
+
+@keyframes pour {
   from {
-    transform: translate(140px, 130px) rotate(6deg);
+    -webkit-mask-size: 100% 0;
+    mask-size: 100% 0;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(90px) scale(1.06);
   }
 }
 
@@ -721,6 +859,22 @@ address {
     width: auto;
     margin: 0 1.5rem 2rem 1.5rem;
     padding: 2rem;
+  }
+
+  .stone p.result {
+    font-size: 1.75rem;
+  }
+
+  #store, #council, #encrypta, #site {
+    padding-left: 2.6rem;
+    padding-right: 2.2rem;
+  }
+}
+
+/* Tablets: a taller wall, because narrow rocks need more lines */
+@media (min-width: 751px) and (max-width: 1000px) {
+  .wall {
+    height: 1300px;
   }
 }
 
@@ -793,36 +947,63 @@ address {
     font-size: 1.3rem;
   }
 
-  #experience .content {
-    padding-left: 1.75rem;
-  }
-
-  .job::before {
-    left: calc(-1.75rem - 1px);
-  }
-
   .meta {
     flex-direction: column;
   }
 
-  .wall {
-    grid-template-columns: 1fr;
-    grid-template-areas: "store" "council" "encrypta" "site";
-    gap: 14px;
+  /* the wall becomes a stack of slabs */
+  #store, #council, #encrypta, #site, .job, #leadership li {
+    padding: 2.6rem 1.4rem;
   }
 
-  .stone, fieldset {
+  .stone {
+    clip-path: polygon(
+      0 18px, 30% 4px, 58% 22px, 80% 6px, calc(100% - 6px) 16px,
+      100% 55%, calc(100% - 8px) calc(100% - 14px),
+      71% calc(100% - 2px), 47% calc(100% - 20px), 22% calc(100% - 4px), 8px calc(100% - 16px),
+      3px 60%);
+  }
+
+  .stone:nth-of-type(even) {
+    clip-path: polygon(
+      8px 8px, 22% 20px, 47% 4px, 71% 22px, calc(100% - 8px) 10px,
+      calc(100% - 2px) 40%, calc(100% - 6px) calc(100% - 8px),
+      80% calc(100% - 18px), 58% calc(100% - 2px), 30% calc(100% - 20px), 0 calc(100% - 6px),
+      5px 50%);
+  }
+
+  .stone + .stone {
+    margin-top: -14px;
+  }
+
+  .wall::before {
+    top: 30px;
+    bottom: 30px;
+    left: 14px;
+    right: 14px;
+  }
+
+  #education .content, #skills .content {
+    margin: 0 -0.75rem;
+    padding: 2.4rem 0.9rem 3.2rem 0.9rem;
+  }
+
+  fieldset {
     padding: 1.4rem;
     border-radius: 24px;
   }
 
   .stone p.result {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
   }
 
   th, td {
     padding: 0.6rem 0.5rem 0.6rem 0;
     font-size: 0.85rem;
+  }
+
+  th:last-of-type, td:last-of-type {
+    padding-right: 0;
   }
 
   #education th:nth-of-type(1), #education th:nth-of-type(4) {
@@ -844,7 +1025,7 @@ address {
 
 /* People who ask their device for less see-through effects (extra) */
 @media (prefers-reduced-transparency: reduce) {
-  nav ul, .intro, .stone, .stone:hover, fieldset {
+  nav ul, .intro, fieldset {
     background-color: #2b3136;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
