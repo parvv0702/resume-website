@@ -1,331 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parv Jain | IIM Bangalore &amp; Kozhikode</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <style>
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    :root{
-      --bg:#0A0A0A;--bg-tinted:#111111;--surface:#181818;--border:#272727;
-      --text:#EDEDED;--muted:#777777;--muted-lt:#999999;
-      --accent-dim:rgba(237,237,237,0.08);--gold:#C9A84C;
-      --ff-serif:'DM Serif Display',Georgia,serif;
-      --ff-sans:'DM Sans',system-ui,sans-serif;
-      --radius:10px;--ease:0.25s ease;
-    }
-    html{scroll-behavior:smooth}
-    body{font-family:var(--ff-sans);background:var(--bg);color:var(--text);line-height:1.75;font-size:16px}
-    .container{max-width:1060px;margin:0 auto;padding:0 2rem}
-    .section{padding:96px 0}
-    .section-alt{background:var(--bg-tinted)}
-    .section-label{font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6rem}
-    .section-title{font-family:var(--ff-serif);font-size:2.3rem;color:var(--text);margin-bottom:2.5rem;line-height:1.2}
-
-    /* NAV */
-    #navbar{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-    .nav-inner{max-width:1060px;margin:0 auto;padding:0 2rem;height:60px;display:flex;align-items:center;gap:2rem}
-    .nav-brand{font-family:var(--ff-serif);font-size:1.1rem;color:var(--text);letter-spacing:1px;flex-shrink:0}
-    .nav-links{list-style:none;display:flex;gap:1.75rem;flex:1}
-    .nav-links a{text-decoration:none;color:var(--muted);font-size:.87rem;transition:color var(--ease)}
-    .nav-links a:hover{color:var(--text)}
-    .nav-cta{text-decoration:none;font-size:.84rem;font-weight:500;padding:.42rem 1rem;border:1px solid var(--border);border-radius:6px;color:var(--text);flex-shrink:0;transition:background var(--ease),border-color var(--ease)}
-    .nav-cta:hover{background:var(--surface);border-color:var(--muted)}
-
-    /* HERO */
-    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 2rem 4rem;position:relative;border-bottom:1px solid var(--border)}
-    #hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.22;pointer-events:none}
-    .hero-inner{max-width:1060px;margin:0 auto;width:100%;display:flex;align-items:center;gap:3.5rem;position:relative}
-    .hero-avatar{flex-shrink:0;width:140px;height:140px;border-radius:50%;border:1px dashed #383838;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);gap:4px}
-    .avatar-initials{font-family:var(--ff-serif);font-size:2.1rem;color:var(--muted)}
-    .avatar-note{font-size:.61rem;color:var(--muted);text-align:center;line-height:1.4;padding:0 8px}
-    .hero-text{display:flex;flex-direction:column;gap:.55rem}
-    .hero-label{font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--muted)}
-    .hero-name{font-family:var(--ff-serif);font-size:3.8rem;line-height:1.1;color:var(--text)}
-    .hero-tagline{font-size:.97rem;color:var(--muted-lt);font-weight:300}
-    .hero-links{display:flex;gap:.7rem;margin-top:.6rem;flex-wrap:wrap}
-    .btn-outline{text-decoration:none;font-size:.84rem;font-weight:500;padding:.48rem 1.15rem;border:1px solid var(--border);border-radius:6px;color:var(--muted-lt);transition:color var(--ease),border-color var(--ease),background var(--ease)}
-    .btn-outline:hover{color:var(--text);border-color:var(--muted);background:var(--accent-dim)}
-    .btn-fill{text-decoration:none;font-size:.84rem;font-weight:600;padding:.48rem 1.35rem;background:var(--text);color:var(--bg);border-radius:6px;border:1px solid var(--text);transition:opacity var(--ease)}
-    .btn-fill:hover{opacity:.82}
-    .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.73rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-
-    /* ABOUT */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-    .about-text{display:flex;flex-direction:column;gap:1rem}
-    .about-text p{color:var(--muted-lt);font-size:.96rem;line-height:1.85}
-    .about-text strong{color:var(--text);font-weight:500}
-    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-    .stat-card{background:var(--surface);padding:1.4rem;display:flex;flex-direction:column;gap:.35rem}
-    .stat-num{font-family:var(--ff-serif);font-size:2.1rem;color:var(--text);line-height:1}
-    .stat-desc{font-size:.77rem;color:var(--muted);line-height:1.45}
-
-    /* EXPERIENCE */
-    .exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-    .exp-card{background:var(--surface);padding:1.4rem 1.8rem;transition:background var(--ease)}
-    .exp-card:hover{background:#1d1d1d}
-    .exp-org{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
-    .exp-role{font-size:1.02rem;font-weight:600;color:var(--text);margin-bottom:.15rem}
-    .exp-date{font-size:.78rem;color:var(--muted);margin-bottom:.65rem}
-    .exp-desc{font-size:.89rem;color:var(--muted-lt);line-height:1.75}
-    .exp-desc strong{color:var(--text);font-weight:500}
-
-    /* EDUCATION */
-    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.3rem;transition:border-color var(--ease)}
-    .edu-card:hover{border-color:var(--muted)}
-    .edu-card.featured{border-color:var(--gold)}
-    .edu-badge{font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.2rem}
-    .edu-inst{font-size:.98rem;font-weight:600;color:var(--text);line-height:1.35}
-    .edu-degree{font-size:.87rem;color:var(--muted-lt)}
-    .edu-year{font-size:.78rem;color:var(--muted);margin-top:.2rem}
-
-    /* CERTIFICATIONS */
-    .achieve-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-    .achieve-heading{font-size:.73rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
-    .achieve-list{list-style:none;display:flex;flex-direction:column}
-    .achieve-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.82rem 0;border-bottom:1px solid var(--border);font-size:.91rem;color:var(--text)}
-    .achieve-list li:last-child{border-bottom:none}
-    .achieve-list li span{font-size:.77rem;color:var(--muted);white-space:nowrap}
-
-    /* SKILLS */
-    .skills-wrapper{display:flex;flex-direction:column;gap:2.5rem}
-    .skill-group-title{font-size:.73rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
-    .skill-tags{display:flex;flex-wrap:wrap;gap:.55rem}
-    .tag{font-size:.84rem;padding:.42rem 1rem;border:1px solid var(--border);border-radius:40px;color:var(--muted-lt);background:var(--surface);transition:border-color var(--ease),color var(--ease)}
-    .tag:hover{border-color:var(--muted);color:var(--text)}
-    .lang-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;max-width:420px}
-    .lang-item{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.2rem;background:var(--surface);border-bottom:1px solid var(--border);font-size:.91rem}
-    .lang-item:last-child{border-bottom:none}
-    .lang-name{color:var(--text);font-weight:500}
-    .lang-level{font-size:.77rem;color:var(--muted);background:var(--bg-tinted);padding:.18rem .65rem;border-radius:20px;border:1px solid var(--border)}
-
-    /* FOOTER */
-    footer{border-top:1px solid var(--border);padding:3rem 0 2rem;background:var(--bg)}
-    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1.5rem}
-    .footer-name{font-family:var(--ff-serif);font-size:1.35rem;color:var(--text)}
-    .footer-sub{font-size:.81rem;color:var(--muted);margin-top:.2rem}
-    .footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
-    .footer-links a{font-size:.87rem;color:var(--muted);text-decoration:none;transition:color var(--ease)}
-    .footer-links a:hover{color:var(--text)}
-    .footer-copy{text-align:center;font-size:.77rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1.5rem}
-
-    /* RESPONSIVE */
-    @media(max-width:900px){.about-grid,.achieve-grid{grid-template-columns:1fr;gap:2.5rem}.edu-grid{grid-template-columns:1fr}}
-    @media(max-width:700px){.hero-inner{flex-direction:column;align-items:flex-start;gap:1.5rem}.hero-name{font-size:2.7rem}.section-title{font-size:1.85rem}.nav-links{display:none}.about-stats{grid-template-columns:1fr 1fr}.footer-inner{flex-direction:column}.footer-links{align-items:flex-start}}
-    @media(max-width:480px){.hero-name{font-size:2.1rem}.about-stats{grid-template-columns:1fr}.exp-card{padding:1.1rem 1.2rem}.section{padding:70px 0}}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume of Parv Jain, BMS student at IIM Kozhikode">
+  <meta name="author" content="Parv Jain">
+  <title>Parv Jain | Resume</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/profile.webp">
 </head>
 <body>
 
-<nav id="navbar">
-  <div class="nav-inner">
-    <span class="nav-brand">PJ</span>
-    <ul class="nav-links">
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- Navigation bar -->
+  <nav>
+    <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="mailto:parvjain07022007@gmail.com" class="nav-cta">Contact Me</a>
-  </div>
-</nav>
+  </nav>
 
-<header id="hero">
-  <div class="hero-inner">
-    <div class="hero-avatar">
-      <span class="avatar-initials">PJ</span>
-      <p class="avatar-note">Add your photo here</p>
+  <!-- Header: name, tagline, call to action and photo -->
+  <header id="top">
+    <div class="intro">
+      <h1>Parv Jain</h1>
+      <p class="tagline">BMS student at IIM Kozhikode with hands-on experience in fundraising, growth marketing and retail operations.</p>
+      <p class="actions">
+        <a class="button primary" href="mailto:bms25parv@iimk.ac.in">Email me</a>
+        <a class="button" href="https://www.linkedin.com/in/parvjainiimk" target="_blank" rel="noopener">View LinkedIn</a>
+      </p>
     </div>
-    <div class="hero-text">
-      <p class="hero-label">Hello, I'm</p>
-      <h1 class="hero-name">Parv Jain</h1>
-      <p class="hero-tagline">IIM Bangalore &amp; Kozhikode '28 &nbsp;·&nbsp; Entrepreneur &nbsp;·&nbsp; Writer &nbsp;·&nbsp; Leader</p>
-      <div class="hero-links">
-        <a href="https://www.linkedin.com/in/parv-jainop" target="_blank" class="btn-outline">LinkedIn &#8599;</a>
-        <a href="https://github.com/parvv0702" target="_blank" class="btn-outline">GitHub &#8599;</a>
-        <a href="mailto:parvjain07022007@gmail.com" class="btn-fill">Get in Touch</a>
+    <img src="images/profile.webp" alt="Portrait of Parv Jain smiling, wearing a black blazer and shirt in front of a stone wall" width="1200" height="1200">
+  </header>
+
+  <hr>
+
+  <main>
+
+    <!-- Professional summary -->
+    <section id="about">
+      <h2>About me</h2>
+      <div class="content">
+      <p class="lead">
+        I am a management student at IIM Kozhikode, pursuing a BMS (Honours with Research)
+        alongside an online BBA in Digital Business &amp; Entrepreneurship from IIM Bangalore.
+        I have worked in the founder's office at two early-stage startups and digitised
+        store operations for a jewellery retailer, with hands-on work in fundraising, business
+        development, growth marketing and retail operations. I am interested in consulting, finance
+        and entrepreneurship.
+      </p>
       </div>
-    </div>
-  </div>
-  <div class="hero-scroll">scroll &#8595;</div>
-</header>
+    </section>
 
-<main>
+    <hr>
 
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-label">01 &mdash; About</div>
-      <h2 class="section-title">Who I Am</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>Currently pursuing a <strong>BMS from IIM Kozhikode</strong> and a <strong>BBA (Digital Business &amp; Entrepreneurship) from IIM Bangalore</strong>, I bring a strong foundation in business, management, and marketing.</p>
-          <p>My most recent role as <strong>Hawk House Captain at Reliance Foundation</strong> sharpened my leadership and team management skills. Across social media marketing, newsletter writing, and NGO volunteering, I have developed a passion for creativity, initiative, and social impact.</p>
-          <p>My skills in start-up ventures and writing align closely with my academic journey &mdash; from pitching at BITS Pilani to ideating ad campaigns for Domino's.</p>
-        </div>
-        <div class="about-stats">
-          <div class="stat-card"><span class="stat-num">2+</span><span class="stat-desc">Years of leadership at Reliance Foundation</span></div>
-          <div class="stat-card"><span class="stat-num">700+</span><span class="stat-desc">Event participations managed as House Captain</span></div>
-          <div class="stat-card"><span class="stat-num">60+</span><span class="stat-desc">Universities at Career Fair 2024</span></div>
-          <div class="stat-card"><span class="stat-num">2</span><span class="stat-desc">IIM degrees pursued simultaneously</span></div>
-        </div>
+    <!-- Work experience, newest first -->
+    <section id="experience">
+      <h2>Work experience</h2>
+      <div class="content">
+
+      <article class="job">
+        <h3>Founder's Office &ndash; HRDYAM</h3>
+        <p class="meta"><span class="dates"><time datetime="2026-06">Jun 2026</time> &ndash; <time datetime="2026-11">Nov 2026</time></span> <em>Startup, Remote</em></p>
+        <ul>
+          <li>Built investor pitch decks for early-stage fundraising, turning the business model and market opportunity into an investment story</li>
+          <li>Evaluated government funding schemes (grant and seed-fund routes) against HRDYAM's stage and sector, and shortlisted eligible options for the fundraising roadmap</li>
+          <li>Ran investor and partner outreach for the founding team</li>
+          <li>Headed growth and outreach: launched HRDYAM's LinkedIn and Instagram from scratch and ran both channels for 6 months</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Business Development &amp; Social Media Manager &ndash; Kanchan Jewellers</h3>
+        <p class="meta"><span class="dates"><time datetime="2026-02">Feb 2026</time> &ndash; <time datetime="2026-05">May 2026</time></span> <em>Navi Mumbai, Hybrid</em></p>
+        <ul>
+          <li>Digitised store operations with POS billing and RFID inventory tagging, cutting stock audits from a full day to about an hour and billing time from several minutes to under one</li>
+          <li>Built an MIS dashboard and admin panel giving the owners one view of key business metrics</li>
+          <li>Grew Instagram from 5K to 16K followers (3.2x) through a reels-led customer acquisition strategy</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Founder's Office &ndash; Encrypta</h3>
+        <p class="meta"><span class="dates"><time datetime="2025-09">Sep 2025</time> &ndash; <time datetime="2026-01">Jan 2026</time></span> <em>Startup, Remote</em></p>
+        <ul>
+          <li>Drove business development by identifying and pitching prospective clients and partners</li>
+          <li>Redesigned the encrypta.in landing page based on a structured visual design audit</li>
+          <li>Planned and ran Encrypta's event at NIT Rourkela, coordinating on-ground logistics and outreach</li>
+        </ul>
+      </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="experience" class="section section-alt">
-    <div class="container">
-      <div class="section-label">02 &mdash; Experience</div>
-      <h2 class="section-title">What I've Done</h2>
-      <div class="exp-list">
-        <article class="exp-card">
-          <div class="exp-org">Reliance Foundation</div>
-          <div class="exp-role">Hawk House Captain</div>
-          <div class="exp-date">Jul 2024 &ndash; Jul 2025 &middot; 1 yr 1 mo</div>
-          <p class="exp-desc">Led Hawk House to the top position with 205 points &mdash; a 54-point lead over the nearest competitor &mdash; across 15+ inter-house events managing 700+ total participations.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Reliance Foundation</div>
-          <div class="exp-role">CORE Committee Member &mdash; Career Fair 2024</div>
-          <div class="exp-date">Jul 2024 &middot; 1 mo</div>
-          <p class="exp-desc">Organised a prestigious career fair hosting 60+ universities from India, UK, USA, Switzerland, and France. Managed the atrium zone, crowd logistics, and student-delegate interactions.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Mentlance</div>
-          <div class="exp-role">Newsletter Writer</div>
-          <div class="exp-date">Nov 2024 &ndash; Jun 2025 &middot; 8 mos</div>
-          <p class="exp-desc">Authored and curated engaging newsletters combining research, storytelling, and editorial clarity to drive consistent reader engagement.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">IKHTIYAAR</div>
-          <div class="exp-role">Marketing Volunteer</div>
-          <div class="exp-date">Apr 2024 &ndash; Feb 2025 &middot; 11 mos</div>
-          <p class="exp-desc">Contributed to marketing and outreach campaigns supporting the organisation's mission through creative and strategic communication.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Kshitiksha Foundation</div>
-          <div class="exp-role">Social Media Marketing Intern</div>
-          <div class="exp-date">Jul 2024 &ndash; Aug 2024 &middot; 2 mos</div>
-          <p class="exp-desc">Developed and executed social media content strategies to amplify the foundation's reach and community engagement.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">BITS Pilani &mdash; Young Entrepreneurs BootCamp</div>
-          <div class="exp-role">Entrepreneurship Trainee</div>
-          <div class="exp-date">May 2024 &middot; 1 mo</div>
-          <p class="exp-desc">Selected from ~1,000 applicants for a 6-day intensive bootcamp. Pitched <strong>Cartla</strong> &mdash; a venture reviving India's handicraft industry &mdash; in a 30-team startup competition aligned with UN SDGs.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Curefit / Cult.fit &mdash; Clever Harvey</div>
-          <div class="exp-role">Tech-Driven Business Intern</div>
-          <div class="exp-date">May 2024 &middot; 1 mo</div>
-          <p class="exp-desc">Built and tested an app concept for Cult.fit exploring tech-driven business model innovation as part of the Junior MBA programme.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Domino's &mdash; Clever Harvey</div>
-          <div class="exp-role">Junior MBA &mdash; Advertising</div>
-          <div class="exp-date">Mar 2024 &ndash; Apr 2024 &middot; 2 mos</div>
-          <p class="exp-desc">Designed a full ad sales pitch for Domino's, developing skills in brand storytelling, audience targeting, and creative campaign strategy.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">Multiply Ventures</div>
-          <div class="exp-role">Junior MBA &mdash; Entrepreneurship</div>
-          <div class="exp-date">Nov 2023 &middot; 1 mo</div>
-          <p class="exp-desc">Crafted a Shark Tank-style business pitch alongside teammates and presented to a panel of investors and industry experts.</p>
-        </article>
-        <article class="exp-card">
-          <div class="exp-org">UMEED &mdash; A Drop of Hope (NGO)</div>
-          <div class="exp-role">Volunteer</div>
-          <div class="exp-date">Jul 2024 &ndash; Oct 2024 &middot; 4 mos</div>
-          <p class="exp-desc">Supported community outreach and social impact initiatives for the NGO.</p>
-        </article>
+    <hr>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="wall">
+
+      <article class="stone" id="store">
+        <h3>Store Digitisation &amp; MIS Dashboard &ndash; Kanchan Jewellers</h3>
+        <p class="result">Stock audits cut from a full day to about an hour.</p>
+        <p>Rolled out digital billing and inventory tagging, and built a dashboard and admin panel that gives the owners one view of key business metrics.</p>
+        <p class="tools"><strong>Technologies:</strong> POS billing, RFID inventory tagging, MIS dashboard</p>
+      </article>
+
+      <article class="stone" id="council">
+        <h3>Student Council Portal &ndash; IIM Kozhikode</h3>
+        <p>Helped build the student council's internal portal and admin panel, moving council administration and day-to-day workflows online.</p>
+      </article>
+
+      <article class="stone" id="encrypta">
+        <h3>Landing Page Redesign &ndash; Encrypta</h3>
+        <p>Redesigned the encrypta.in landing page, working from a structured visual redesign audit.</p>
+      </article>
+
+      <article class="stone" id="site">
+        <h3>Personal Resume Website</h3>
+        <p>This website, made for my Website Development course with semantic HTML and an external stylesheet using Flexbox, Grid and media queries.</p>
+        <p class="tools"><strong>Technologies:</strong> HTML, CSS, GitHub Pages</p>
+      </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="education" class="section">
-    <div class="container">
-      <div class="section-label">03 &mdash; Education</div>
-      <h2 class="section-title">Where I've Studied</h2>
-      <div class="edu-grid">
-        <div class="edu-card featured"><div class="edu-badge">Current</div><div class="edu-inst">Indian Institute of Management, Bangalore</div><div class="edu-degree">BBA &mdash; Digital Business &amp; Entrepreneurship</div><div class="edu-year">Sep 2025</div></div>
-        <div class="edu-card featured"><div class="edu-badge">Current</div><div class="edu-inst">Indian Institute of Management, Kozhikode</div><div class="edu-degree">BMS &mdash; Business, Management &amp; Marketing</div><div class="edu-year">Sep 2025</div></div>
-        <div class="edu-card"><div class="edu-inst">Reliance Foundation School</div><div class="edu-degree">High School &mdash; Business &amp; Commerce</div><div class="edu-year">Jun 2023 &ndash; Mar 2025</div></div>
-        <div class="edu-card"><div class="edu-inst">Central Board of Secondary Education</div><div class="edu-degree">AISSCE</div><div class="edu-year">Apr 2014 &ndash; Apr 2023</div></div>
+    <hr>
+
+    <!-- Education table -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="content">
+      <table>
+        <caption>Academic qualifications</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Qualification</th>
+            <th scope="col">Institute</th>
+            <th scope="col">CGPA / %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025&ndash;29</td>
+            <td>BMS (Honours with Research), Management</td>
+            <td>Indian Institute of Management Kozhikode</td>
+            <td>8.6 / 10*</td>
+          </tr>
+          <tr>
+            <td>2025&ndash;28</td>
+            <td>BBA, Digital Business &amp; Entrepreneurship (online, dual degree)</td>
+            <td>Indian Institute of Management Bangalore</td>
+            <td>9.5 / 10*</td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td>Class XII (CBSE)</td>
+            <td>Reliance Foundation School, Mumbai</td>
+            <td>95.6%</td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td>Class X (CBSE)</td>
+            <td>Reliance Foundation School, Mumbai</td>
+            <td>95.0%</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4"><small>* Year 1 CGPA</small></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <h3>Year 1 coursework</h3>
+      <dl>
+        <div>
+          <dt>Finance &amp; Accounting</dt>
+          <dd>Introduction to Accounting &amp; Finance, Financial Statements &amp; Business Performance, Management Accounting</dd>
+        </div>
+        <div>
+          <dt>Economics &amp; Quant</dt>
+          <dd>Economic Analysis, Principles of Microeconomics, Business Statistics I&ndash;III, Spreadsheets</dd>
+        </div>
+        <div>
+          <dt>Strategy &amp; Marketing</dt>
+          <dd>Business &amp; Management, Creating &amp; Managing Customers, Design Thinking</dd>
+        </div>
+        <div>
+          <dt>Entrepreneurship</dt>
+          <dd>Exploration into Entrepreneurship, Venturing on a Budget</dd>
+        </div>
+      </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="certifications" class="section section-alt">
-    <div class="container">
-      <div class="section-label">04 &mdash; Certifications &amp; Awards</div>
-      <h2 class="section-title">Achievements</h2>
-      <div class="achieve-grid">
-        <div><h3 class="achieve-heading">Certifications</h3>
-          <ul class="achieve-list">
-            <li>Junior MBA &mdash; Technology <span>Cult.fit</span></li>
-            <li>Junior MBA &mdash; Entrepreneurship <span>Multiply Ventures</span></li>
-            <li>Junior MBA &mdash; Advertising <span>Domino's</span></li>
-            <li>Young Entrepreneurs BootCamp <span>BITS Pilani</span></li>
-            <li>International Finance Olympiad <span>IFO</span></li>
-          </ul>
-        </div>
-        <div><h3 class="achieve-heading">Honors &amp; Awards</h3>
-          <ul class="achieve-list">
-            <li>Interhouse Ad Mad Competition <span>Winner</span></li>
-            <li>International Finance Olympiad <span>IFO</span></li>
-            <li>Global Economics Olympiad <span>GEO</span></li>
-            <li>100 / 100 in Sanskrit <span>CBSE Board</span></li>
-          </ul>
-        </div>
+    <hr>
+
+    <!-- Leadership and achievements -->
+    <section id="leadership">
+      <h2>Leadership and achievements</h2>
+      <div class="content">
+      <ul>
+        <li><strong>Sequel, IIM Kozhikode (2026)</strong> Managed event operations</li>
+        <li><strong>Student Council (2026)</strong> Helped build the council's internal portal and admin panel, digitising administration and day-to-day work</li>
+        <li><strong>House Captain (Jul 2024 &ndash; Jul 2025)</strong> Led Hawk House (200+ students) to 1st place across 15+ competitions with 205 points, 54 points ahead of the runner-up</li>
+        <li><strong>Academics (2025)</strong> Scored 100/100 in Class XII Accountancy (CBSE)</li>
+        <li><strong>Competitions (2024)</strong> 1st Place, Inter-house Ad Mad Competition; participant, International Finance Olympiad and Global Economics Olympiad</li>
+      </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="section-label">05 &mdash; Skills</div>
-      <h2 class="section-title">What I Bring</h2>
-      <div class="skills-wrapper">
-        <div><h3 class="skill-group-title">Core Skills</h3>
-          <div class="skill-tags">
-            <span class="tag">Start-up Ventures</span>
-            <span class="tag">Start-up Leadership</span>
-            <span class="tag">Writing &amp; Editorial</span>
-            <span class="tag">Social Media Marketing</span>
-            <span class="tag">Event Management</span>
-            <span class="tag">Team Leadership</span>
-            <span class="tag">Business Pitching</span>
-            <span class="tag">Design Thinking</span>
-          </div>
-        </div>
-        <div><h3 class="skill-group-title">Languages</h3>
-          <div class="lang-list">
-            <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Full Professional</span></div>
-            <div class="lang-item"><span class="lang-name">Hindi</span><span class="lang-level">Full Professional</span></div>
-            <div class="lang-item"><span class="lang-name">Sanskrit</span><span class="lang-level">Elementary</span></div>
-          </div>
-        </div>
+    <hr>
+
+    <!-- Skills table -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="content">
+      <table>
+        <caption>Skills by category</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Skills</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Business</th>
+            <td>Business development, go-to-market, growth marketing, pitch decks, early-stage fundraising, grant and seed-fund research, retail operations (POS, RFID), MIS reporting</td>
+          </tr>
+          <tr>
+            <th scope="row">Tools</th>
+            <td>MS Excel, PowerPoint, Figma</td>
+          </tr>
+          <tr>
+            <th scope="row">Languages</th>
+            <td>English (Fluent), Hindi (Fluent), Sanskrit (Elementary)</td>
+          </tr>
+        </tbody>
+      </table>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+    <hr>
 
-<footer>
-  <div class="container footer-inner">
-    <div><p class="footer-name">Parv Jain</p><p class="footer-sub">IIM Bangalore &amp; IIM Kozhikode '28</p></div>
-    <div class="footer-links">
-      <a href="mailto:parvjain07022007@gmail.com">parvjain07022007@gmail.com</a>
-      <a href="https://www.linkedin.com/in/parv-jainop" target="_blank">linkedin.com/in/parv-jainop</a>
-      <a href="https://github.com/parvv0702" target="_blank">github.com/parvv0702</a>
-    </div>
-  </div>
-  <p class="footer-copy">&copy; 2025 Parv Jain &middot; Built with HTML &amp; CSS &middot; Hosted on GitHub Pages</p>
-</footer>
+    <!-- Contact form -->
+    <section id="contact">
+      <h2>Contact me</h2>
+      <div class="content">
+      <form action="mailto:bms25parv@iimk.ac.in" method="post" enctype="text/plain">
+        <fieldset>
+          <legend>Send me a message</legend>
+          <p>This opens in your email app, ready to send.</p>
+          <p>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" minlength="2" maxlength="60" required>
+          </p>
+          <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required>
+          </p>
+          <p>
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" rows="5" cols="40" minlength="10" maxlength="1000" required></textarea>
+          </p>
+          <p>
+            <button type="submit">Send message</button>
+          </p>
+        </fieldset>
+      </form>
+      </div>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <address>
+      Email: <a href="mailto:bms25parv@iimk.ac.in">bms25parv@iimk.ac.in</a><br>
+      LinkedIn: <a href="https://www.linkedin.com/in/parvjainiimk" target="_blank" rel="noopener">linkedin.com/in/parvjainiimk</a><br>
+      Kochi, Kerala, India
+    </address>
+    <p><small>&copy; 2026 Parv Jain</small></p>
+  </footer>
 
 </body>
 </html>
